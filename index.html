@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研飞冲天 | SOARING TO SUCCESS 数字化考研全视频座舱</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #165DFF;
+            --accent: #FF7D00;
+            --bg: #030712;
+            --glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.1);
+            --bili: #fb7299;
+            --douyin: #000000;
+            --xhs: #ff2442;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'PingFang SC', sans-serif; background: var(--bg); color: #fff; overflow-x: hidden; }
+
+        /* 高性能 Canvas 背景 */
+        #neural-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+        /* 极速导航栏 */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 70px; z-index: 1000;
+            background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 5%;
+        }
+        .logo { font-size: 1.5rem; font-weight: 900; background: linear-gradient(to right, #165DFF, #00F2FE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { text-decoration: none; color: rgba(255,255,255,0.7); font-size: 0.85rem; transition: 0.3s; font-weight: 500; }
+        .nav-links a:hover { color: #fff; text-shadow: 0 0 10px var(--primary); }
+
+        /* Hero 主视觉区 */
+        .hero { height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 20px; }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 900; letter-spacing: -2px; margin-bottom: 20px; text-transform: uppercase; }
+        .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.5); max-width: 750px; }
+
+        /* 通用板块布局 */
+        .section { max-width: 1240px; margin: 60px auto; padding: 0 5%; }
+        .section-header { margin-bottom: 30px; display: flex; align-items: center; gap: 12px; }
+        .section-header h2 { font-size: 1.8rem; background: linear-gradient(to right, #fff, #888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* 磨砂玻璃 Tile 阵列 */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .tile {
+            background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 30px;
+            backdrop-filter: blur(10px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;
+        }
+        .tile:hover {
+            transform: translateY(-10px); border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(22, 93, 255, 0.15); background: rgba(255, 255, 255, 0.08);
+        }
+        .tile i { margin-bottom: 20px; color: var(--primary); }
+        .tile h3 { font-size: 1.3rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .tile p { color: rgba(255,255,255,0.4); font-size: 0.9rem; line-height: 1.6; flex-grow: 1; }
+
+        /* 平台小标签 */
+        .tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: bold; margin-bottom: 12px; display: inline-block; width: fit-content; }
+        .bg-bili { background: var(--bili); color: #fff; }
+        .bg-dy { background: var(--douyin); border: 1px solid #333; color: #fff; }
+        .bg-xhs { background: var(--xhs); color: #fff; }
+        .bg-chsi { background: var(--primary); color: #fff; }
+
+        footer { text-align: center; padding: 80px 0; opacity: 0.4; font-size: 0.85rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <canvas id="neural-canvas"></canvas>
+
+    <nav>
+        <div class="logo">研飞冲天</div>
+        <div class="nav-links">
+            <a href="#famous">名校雷达</a>
+            <a href="#policy">政策解读</a>
+            <a href="#papers">真题视频</a>
+            <a href="#classroom">全科课堂</a>
+            <a href="#social">上岸经验</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>SOARING TO SUCCESS</h1>
+        <p>告别枯燥文档。聚合全网（B站/抖音/小红书）最高赞视频资源，连接真实、鲜活的备考力量。</p>
+    </section>
+
+    <div class="section" id="famous">
+        <div class="section-header"><h2>顶级院校查询 · FAMOUS SCHOOLS</h2></div>
+        <div class="grid">
+            <a href="https://yz.chsi.com.cn/sch/search.do?ylzyy=1" target="_blank" class="tile">
+                <i data-lucide="crown"></i>
+                <h3>双一流高校库</h3>
+                <p>直连教育部官方数据，一键筛选全国所有双一流、985/211重点高校。</p>
+            </a>
+            <a href="https://yz.chsi.com.cn/sch/" target="_blank" class="tile">
+                <i data-lucide="map-pin"></i>
+                <h3>分地区精准查询</h3>
+                <p>按省份定位目标院校，查看各校招生简章、报录比及联系方式。</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="section" id="policy">
+        <div class="section-header"><h2>政策视听解读 · POLICY VIDEOS</h2></div>
+        <div class="grid">
+            <a href="https://search.bilibili.com/all?keyword=2027考研政策解读官方权威" target="_blank" class="tile">
+                <span class="tag bg-bili">Bilibili</span>
+                <i data-lucide="play-circle"></i>
+                <h3>考研新政深度解读</h3>
+                <p>【视频讲解】聚合全网点击量最高的政策拆解视频，包含预报名、正式报名全攻略。</p>
+            </a>
+            <a href="https://www.douyin.com/search/考研报考流程教学" target="_blank" class="tile">
+                <span class="tag bg-dy">抖音精选</span>
+                <i data-lucide="smartphone"></i>
+                <h3>报考流程手把手教学</h3>
+                <p>【短平快】通过短视频快速掌握报考核心细节，避开报名过程中的所有深坑。</p>
+            </a>
+            <a href="https://yz.chsi.com.cn/kyzx/kydt/" target="_blank" class="tile">
+                <span class="tag bg-chsi">研招网</span>
+                <i data-lucide="help-circle"></i>
+                <h3>官方常见问题专题</h3>
+                <p>链接至官方动态视频页，确保在享受全网视频的同时，不遗漏官方底线规则。</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="section" id="papers">
+        <div class="section-header"><h2>真题视频实验室 · EXAM VIDEOS</h2></div>
+        <div class="grid">
+            <a href="https://search.bilibili.com/all?keyword=历年考研真题精讲" target="_blank" class="tile">
+                <span class="tag bg-bili">Bilibili</span>
+                <i data-lucide="pen-tool"></i>
+                <h3>公共课真题手把手精讲</h3>
+                <p>【看得见的解析】直达数学/英语/政治历年真题视频讲解流，名师带你拆解命题逻辑。</p>
+            </a>
+            <a href="https://www.douyin.com/search/考研真题做题技巧" target="_blank" class="tile">
+                <span class="tag bg-dy">抖音精选</span>
+                <i data-lucide="zap"></i>
+                <h3>真题秒杀技巧专题</h3>
+                <p>【高效提分】针对真题中的高频考点，锁定快速解题与套路识别的干货视频。</p>
+            </a>
+            <a href="https://yz.chsi.com.cn/apply/stzx/index.do" target="_blank" class="tile">
+                <span class="tag bg-chsi">实战系统</span>
+                <i data-lucide="edit-3"></i>
+                <h3>官方在线模拟系统</h3>
+                <p>进入研招网官方模拟中心，支持在线模拟做题，实时检验视频学习效果。</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="section" id="classroom">
+        <div class="section-header"><h2>全科名师课堂 · MASTER CLASS</h2></div>
+        <div class="grid">
+            <a href="https://search.bilibili.com/all?keyword=考研数学公认最好的老师课程" target="_blank" class="tile">
+                <span class="tag bg-bili">B站聚合</span>
+                <i data-lucide="function-square"></i>
+                <h3>数学 · 顶级名师阵营</h3>
+                <p>聚合张宇、汤家凤、武忠祥、李永乐等名师的全阶段精品视频课。</p>
+            </a>
+            <a href="https://search.bilibili.com/all?keyword=考研英语谁讲得好" target="_blank" class="tile">
+                <span class="tag bg-bili">B站聚合</span>
+                <i data-lucide="languages"></i>
+                <h3>英语 · 逻辑/词汇大师</h3>
+                <p>直达唐迟、刘晓艳、田静、颉斌斌等口碑老师的阅读与长难句教学。</p>
+            </a>
+            <a href="https://search.bilibili.com/all?keyword=考研政治名师课程推荐" target="_blank" class="tile">
+                <span class="tag bg-bili">B站聚合</span>
+                <i data-lucide="landmark"></i>
+                <h3>政治 · 提分技巧矩阵</h3>
+                <p>腿姐、徐涛、肖秀荣等公认名师的马原、毛中特及押题视频集锦。</p>
+            </a>
+            <a href="https://search.bilibili.com/all?keyword=艺术设计学考研精品课" target="_blank" class="tile">
+                <span class="tag bg-xhs">全平台</span>
+                <i data-lucide="palette"></i>
+                <h3>专业课 · 深度专项课程</h3>
+                <p>【全学科覆盖】针对你的专业课需求，智能索引全网评价最高的专业课讲解。</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="section" id="social">
+        <div class="section-header"><h2>全平台经验分享 · EXPERIENCE</h2></div>
+        <div class="grid">
+            <a href="https://www.xiaohongshu.com/search_result?keyword=考研高分经验分享" target="_blank" class="tile">
+                <span class="tag bg-xhs">小红书</span>
+                <i data-lucide="book-marked"></i>
+                <h3>学霸笔记与复习规划</h3>
+                <p>查看高颜值复习进度表、备考神器推荐及上岸学长学姐的“避坑”图文分享。</p>
+            </a>
+            <a href="https://www.douyin.com/search/考研励志备考心得" target="_blank" class="tile">
+                <span class="tag bg-dy">抖音</span>
+                <i data-lucide="heart"></i>
+                <h3>励志混剪与真实感悟</h3>
+                <p>通过视频感受真实的备考氛围，获取碎片化时间的高效提分短视频。</p>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 研飞冲天 (YAN FEI CHONG TIAN) | SOARING TO SUCCESS</p>
+        <p style="margin-top: 10px; opacity: 0.6;">连接全网优质视听资源 · 助你一战成硕</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // 极速神经网络粒子系统
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const particleCount = window.innerWidth < 768 ? 40 : 85;
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.8,
+                    vy: (Math.random() - 0.5) * 0.8,
+                    size: Math.random() * 2
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.fillStyle = 'rgba(22, 93, 255, 0.4)';
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 100) {
+                        ctx.strokeStyle = `rgba(22, 93, 255, ${0.4 - dist / 100})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init(); animate();
+        window.addEventListener('resize', init);
+    </script>
+</body>
+</html>
